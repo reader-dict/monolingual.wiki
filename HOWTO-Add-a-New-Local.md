@@ -1,4 +1,4 @@
-## Find Titles and Templates
+## Find Sections and Templates
 
 ```shell
 DEBUG=1 WIKI_DUMP=20200501 python -m scripts --fetch-only --locale "$LOCALE"

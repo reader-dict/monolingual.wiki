@@ -13,7 +13,7 @@ Two files are created: `sections.txt` and `templates.txt`.
 Have a look at `sections.txt` first, and then at `templates.txt`.
 When you find a new section or template, add a test (you can have a look at existant tests for CA, FR, PT or SV).
 
-You can also get the definition quickly for a workd and see the formatting:
+You can also get the definition quickly for a word and see the formatting:
 
 ```shell
 python -m scripts --locale "$LOCALE" --raw --get-word "word"

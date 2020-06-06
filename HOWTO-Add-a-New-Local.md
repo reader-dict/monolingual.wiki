@@ -1,3 +1,37 @@
+# Overall Process
+
+[Pull requests](https://github.com/BoboTiG/ebook-reader-dict/pulls) are very welcome. It is quite straithforward to add a new locale:
+
+1. Copy an existing lang file from the `lang` folder. Remove all data from the old lang.
+2. Copy an existing test file from the `tests` folder. Remove all data from the old lang.
+3. Update [lang/\_\_init__.py](scripts/lang/__init__.py) accordingly.
+4. Test it:
+   ```shell
+   # Install dependencies
+   python -m pip install -r requirements-tests.txt
+
+   # Run tests
+   python -m pytest tests/tests_$LOCALE.py
+```
+5. W
+```shell
+# Run the command that will fetch the data and convert it into dicthtml-$LOCALE.zip
+# /!\ This command will take some time (from 15 to 45 minutes)
+python -m scripts --locale $LOCALE
+```
+
+That's it! Thanks a lot for your contribution :heart:
+
+When done, a maintainer will:
+
+- Create a new release with the tag `$LOCALE`. This is where the dictionary will be uploaded.
+- Update that `README` to include the new locale in the Dictionaries section.
+  Keep it alphabetically sorted please, and use the original locale for the language name, not english.
+
+---
+
+# Process in Details
+
 ## Finding Sections
 
 You first need to find the right `head_sections`and `section_level`.
@@ -5,17 +39,17 @@ You first need to find the right `head_sections`and `section_level`.
 Then: 
 
 ```shell
-DEBUG=1 WIKI_DUMP=20200501 python -m scripts --fetch-only --locale "$LOCALE"
+DEBUG=1 python -m scripts --fetch-only --locale "$LOCALE"
 ```
 
 The file `sections.txt` is created.
 
 ## Finding Templates
 
-When sections are set, you can find templates:
+When sections are set, you can now find templates:
 
 ```shell
-DEBUG=1 WIKI_DUMP=20200501 python -m scripts --fetch-only --locale "$LOCALE"
+DEBUG=1 python -m scripts --fetch-only --locale "$LOCALE"
 ```
 
 The file `templates.txt` is created.
@@ -61,8 +95,11 @@ for word, definitions in words.items():
                         print(m, repr(word))
                         seen.add(m)
 ```
+
 Use it like:
+
 ```shell
 python parenthesis.py data/$LOCALE/data.json
 ```
+
 It will output all words in parenthesis (most of them are templates), just check that nothing seems weird: else it will mean that you have another template to handle :)

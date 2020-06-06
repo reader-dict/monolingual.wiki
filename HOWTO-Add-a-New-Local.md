@@ -1,4 +1,4 @@
-## Find Sections
+## Finding Sections
 
 You first need to find the right `head_sections`and `section_level`.
 
@@ -10,7 +10,7 @@ DEBUG=1 WIKI_DUMP=20200501 python -m scripts --fetch-only --locale "$LOCALE"
 
 The file `sections.txt` is created.
 
-## Find Templates
+## Finding Templates
 
 When sections are set, you can find templates:
 
@@ -20,7 +20,7 @@ DEBUG=1 WIKI_DUMP=20200501 python -m scripts --fetch-only --locale "$LOCALE"
 
 The file `templates.txt` is created.
 
-## Add Tests
+## Adding Tests
 
 Have a look at `sections.txt` first, and then at `templates.txt`.
 When you find a new section or template, add a test (you can have a look at existant tests for CA, FR, PT or SV).

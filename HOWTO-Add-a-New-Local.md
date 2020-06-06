@@ -1,12 +1,24 @@
 ## Find Sections and Templates
 
-You first need to find the right `head_sections`and `section_level`. Then: 
+You first need to find the right `head_sections`and `section_level`.
+
+Then: 
 
 ```shell
 DEBUG=1 WIKI_DUMP=20200501 python -m scripts --fetch-only --locale "$LOCALE"
 ```
 
-Two files are created: `sections.txt` and `templates.txt`.
+The file `sections.txt` is created.
+
+## Find Templates
+
+When sections are set, you can find templates:
+
+```shell
+DEBUG=1 WIKI_DUMP=20200501 python -m scripts --fetch-only --locale "$LOCALE"
+```
+
+The file `templates.txt` is created.
 
 ## Add Tests
 

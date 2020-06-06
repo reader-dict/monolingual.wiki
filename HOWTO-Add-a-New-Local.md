@@ -1,7 +1,5 @@
 # Overall Process
 
-[Pull requests](https://github.com/BoboTiG/ebook-reader-dict/pulls) are very welcome. It is quite straithforward to add a new locale:
-
 1. Copy an existing lang file from the `lang` folder. Remove all data from the old lang.
 2. Copy an existing test file from the `tests` folder. Remove all data from the old lang.
 3. Update `lang/__init__.py` accordingly.

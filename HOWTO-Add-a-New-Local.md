@@ -4,7 +4,7 @@
 
 1. Copy an existing lang file from the `lang` folder. Remove all data from the old lang.
 2. Copy an existing test file from the `tests` folder. Remove all data from the old lang.
-3. Update [lang/\_\_init__.py](scripts/lang/__init__.py) accordingly.
+3. Update `lang/__init__.py` accordingly.
 4. Test it:
    ```shell
    # Install dependencies
@@ -56,7 +56,7 @@ The file `templates.txt` is created.
 ## Adding Tests
 
 Have a look at `sections.txt` first, and then at `templates.txt`.
-When you find a new section or template, add a test (you can have a look at existant tests for CA, FR, PT or SV).
+When you find a new section or template, add a test (you can have a look at existant tests).
 
 You can also get the definition quickly for a word and see the formatting:
 

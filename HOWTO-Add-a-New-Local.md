@@ -1,4 +1,4 @@
-## Find Sections and Templates
+## Find Sections
 
 You first need to find the right `head_sections`and `section_level`.
 

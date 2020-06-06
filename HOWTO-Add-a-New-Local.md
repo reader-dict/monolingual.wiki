@@ -12,13 +12,12 @@
 
    # Run tests
    python -m pytest tests/tests_$LOCALE.py
-```
-5. W
-```shell
-# Run the command that will fetch the data and convert it into dicthtml-$LOCALE.zip
-# /!\ This command will take some time (from 15 to 45 minutes)
-python -m scripts --locale $LOCALE
-```
+   ```
+5. When you think you are ready, fetch and convert all words:
+   ```shell
+   # Run the command that will fetch the data and convert it into dicthtml-$LOCALE.zip
+   python -m scripts --locale $LOCALE
+   ```
 
 That's it! Thanks a lot for your contribution :heart:
 

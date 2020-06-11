@@ -1,1 +1,1 @@
-Welcome to the eBook Reader Dictionaries wiki!
+Welcome to the **eBook Reader Dictionaries** wiki!

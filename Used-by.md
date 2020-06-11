@@ -1,0 +1,1 @@
+* [Minimal eBook reader firmware overlay for cosmonauts](https://github.com/kosmonavtika/kosmos-reader)

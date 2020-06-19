@@ -1,0 +1,15 @@
+Setup:
+```shell
+python -m pip install marisa_trie
+git clone https://github.com/pettarin/penelope.git
+cd penelope
+```
+Also download the [kindlegen](https://www.amazon.com/gp/feature.html?docId=1000765211) executable. For that howto, it put the file at the root of the Peelope repository.
+
+The conversion (for the FR dictionary) is as easy as:
+```shell
+export LOCALE=fr
+wget "https://github.com/BoboTiG/ebook-reader-dict/releases/download/${LOCALE}/dicthtml-${LOCALE}.zip"
+python -m penelope -i "dicthtml-${LOCALE}.zip" -j kobo -o "${LOCALE}.mobi" -p mobi -f "${LOCALE}" -t "${LOCALE}" --kindlegen-path ./kindlegen
+```
+And find the `fr.mobi` file you can use for your Kindle. Just change the `LOCALE` to generate another language.

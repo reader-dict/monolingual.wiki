@@ -59,7 +59,7 @@ When you find a new section or template, add a test (you can have a look at exis
 You can also get the definition quickly for a word and see the formatting:
 
 ```shell
-python -m scripts --locale "$LOCALE" --raw --get-word "word"
+python -m scripts --locale "$LOCALE" --raw --get-word="word"
 ```
 
 ## Finalizing

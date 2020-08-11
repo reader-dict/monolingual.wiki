@@ -79,7 +79,7 @@ with open(sys.argv[1]) as fh:
 seen = set()
 pattern = re.compile(r"(\([A-Z]+[^\)]+\))")
 for word, definitions in words.items():
-    for definition in definitions[2]:
+    for definition in definitions[-1]:
         if isinstance(definition, str):
             for m in pattern.findall(definition):
                 if m not in seen:

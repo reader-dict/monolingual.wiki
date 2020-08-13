@@ -1,3 +1,7 @@
+## Pre-requisite
+
+Download the [kindlegen](https://www.amazon.com/gp/feature.html?docId=1000765211) executable. For that howto, it put the file at the root of the Penelope repository.
+
 ## Setup
 
 ```shell
@@ -5,7 +9,6 @@ python -m pip install marisa_trie
 git clone https://github.com/pettarin/penelope.git
 cd penelope
 ```
-Also download the [kindlegen](https://www.amazon.com/gp/feature.html?docId=1000765211) executable. For that howto, it put the file at the root of the Penelope repository.
 
 ## Conversion
 

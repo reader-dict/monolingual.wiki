@@ -22,7 +22,6 @@ Download [dictzip.exe](https://github.com/Tvangeste/dictzip-win32/releases).
 ## Setup
 
 ```shell
-sudo apt install dictzip
 python -m pip install marisa_trie
 git clone https://github.com/pettarin/penelope.git
 cd penelope

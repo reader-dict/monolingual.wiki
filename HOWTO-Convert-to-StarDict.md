@@ -1,4 +1,4 @@
-## Pre-requisite:
+## Pre-requisite
 
 Install `dictzip`.
 

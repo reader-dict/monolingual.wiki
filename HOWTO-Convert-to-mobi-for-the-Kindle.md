@@ -1,10 +1,13 @@
-Setup:
+## Setup
+
 ```shell
 python -m pip install marisa_trie
 git clone https://github.com/pettarin/penelope.git
 cd penelope
 ```
 Also download the [kindlegen](https://www.amazon.com/gp/feature.html?docId=1000765211) executable. For that howto, it put the file at the root of the Penelope repository.
+
+## Conversion
 
 The conversion (for the FR dictionary) is as easy as:
 ```shell

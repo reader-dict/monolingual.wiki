@@ -18,6 +18,7 @@ python -m penelope -i "dicthtml-${LOCALE}.zip" -j kobo \
     --website https://github.com/BoboTiG/ebook-reader-dict \
     --license MIT \
     --email "" \
-    --description "Dictionary ${LOCALE}"
+    --description "Dictionary ${LOCALE}" \
+    --sd-no-dictzip
 ```
 And find the `dict-fr.zip` file. Just change the `LOCALE` to generate another language.

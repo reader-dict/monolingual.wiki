@@ -14,7 +14,7 @@ with open("file.html") as fh:
 pattern = r"<code>([^<]+)</code>\s*</td>\s*<td>\s*<a[^>]+>([^\<]+)</a>\s*</td>"
 matches = re.findall(pattern, content)
 print("langs = {")
-for iso, lang in matches:
+for iso, lang in sorted(matches):
     print(f'    "{iso}": "{lang}",')
 print("}")
 

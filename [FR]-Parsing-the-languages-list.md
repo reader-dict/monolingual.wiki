@@ -1,6 +1,6 @@
 ```python
 """
-Parse the english languages HTML file.
+Parse the french languages HTML file.
 Used to generate "scripts/langs/fr/langs.py".
 
 Save the HTML file into "file.html" and run that script.

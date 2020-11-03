@@ -1,6 +1,6 @@
 ## Pre-requisite
 
-Download the [kindlegen](https://www.amazon.com/gp/feature.html?docId=1000765211) executable. For that howto, it put the file at the root of the Penelope repository.
+Download the [kindlegen](https://github.com/BoboTiG/ebook-reader-dict/tree/kindlegen-backup) executable. For that howto, it put the file at the root of the Penelope repository.
 
 ## Setup
 

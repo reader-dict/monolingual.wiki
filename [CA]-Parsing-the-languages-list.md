@@ -3,10 +3,7 @@
 Parse the catalan languages HTML file.
 Used to generate "scripts/langs/ca/langs.py".
 
-Last version of CLDR "ca.xml" file:
-https://raw.githubusercontent.com/unicode-org/cldr/d6b0b968a492da6c34a37b33b200aee940f45d0d/common/main/ca.xml
-
-Save the HTML file into "file.html" and run that script.
+Save the XML file into "ca.xml", the HTML file into "file.html" and run that script.
 It will output a Python dict you will have to copy/paste.
 """
 import re

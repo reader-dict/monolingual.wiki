@@ -1,9 +1,11 @@
-On GNU/Linux:
+## GNU/Linux
+
 ```shell
 sudo apt install dvipng texlive-latex-extra
 ```
 
-on macOS:
+## macOS
+
 ```shell
 brew cask install mactex-no-gui
 ```

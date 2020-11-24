@@ -1,22 +1,114 @@
 ```python
 """
-Parse the english languages HTML file.
-Used to generate "scripts/langs/en/langs.py".
-
-Save the HTML file into "file.html" and run that script.
-It will output a Python dict you will have to copy/paste.
+Requires Requests and Beautiful Soup
 """
 import re
+import requests
+from bs4 import BeautifulSoup
 
-with open("file.html") as fh:
-    content = fh.read()
+def read_all_lines_etym(lines):
+    pattern = re.compile(r"(\w*)\s*=\s*([{|\"].*[}|\"])")
+    pattern2 = re.compile(r"(\w*)\s*=\s*{")
 
-pattern = r"<code>([^<]+)</code>\s*</td>\s*<td>\s*<a[^>]+>([^\<]+)</a>\s*</td>"
-matches = re.findall(pattern, content)
-print("langs = {")
-for iso, lang in sorted(matches):
-    print(f'    "{iso}": "{lang}",')
+    m = {}
+    concat = ""
+    in_comment = False
+    for line in lines:
+        line = line.strip()
+        if line.startswith("--[[") or line.startswith("--[=["):
+            in_comment = True
+            continue
+        if in_comment and line.startswith("]]") or line.startswith("]=]--"):
+            in_comment = False
+            continue
+        if in_comment:
+            continue
+        if line.startswith(('--', "return", "local")):
+            continue
+        matches = pattern.findall(line)
+        matches2 = pattern2.findall(line)
+        if matches:
+            result = '"' + matches[0][0].strip() + '": ' + matches[0][1] + ','
+        elif matches2 and matches2[0]:
+            result = '"' + matches2[0].strip() + '" : {' + line[line.index("{")+1:]
+        else:
+            result = line
+
+        if "--" in result:
+            result = result.split("--")[0]
+
+        concat += result + "\n"
+
+    exec(concat)
+    return m
+
+def read_all_lines_lang(lines):
+    code = ""
+    m = {}
+    pattern = re.compile(r"m\[\"(.*)\"\]\s+=\s+{")
+    for line in lines:
+        if code:
+            line = line.split("--")[0]
+            line = line.strip().strip(",").strip('"')
+            m[code] = line
+            code = ""
+        match = pattern.match(line)
+        if match:
+            code = match.group(1)
+    return m
+
+
+def get_content(url):
+    req = requests.get(url)
+    page = req.content
+    soup = BeautifulSoup(page, features="html.parser")
+    content_div = soup.find("div", "mw-parser-output")
+    content_div = content_div.findChild("div", {"class": "mw-highlight"}, recursive=False)
+    lines = content_div.text.split("\n")
+    return lines
+
+
+def process_lang_page(url):
+    lines = get_content(url)
+    m = read_all_lines_lang(lines)
+    return m
+
+
+languages = {}
+
+## ETYMOLOGY LANGUAGES
+url = "https://en.wiktionary.org/wiki/Module:etymology_languages/data"
+lines = get_content(url)
+m = read_all_lines_etym(lines)
+for key in m.keys():
+    languages[key] = m[key]['canonicalName']
+
+## FAMILIES
+url = "https://en.wiktionary.org/wiki/Module:families/data"
+lines = get_content(url)
+m = read_all_lines_etym(lines)
+for key in m.keys():
+    languages[key] = m[key]['canonicalName']
+
+url = "https://en.wiktionary.org/wiki/Module:languages/data2"
+m = process_lang_page(url)
+languages.update(m)
+
+url = "https://en.wiktionary.org/wiki/Module:languages/datax"
+m = process_lang_page(url)
+languages.update(m)
+
+for letter in "abcdefghijklmnopqrstuvwxyz":
+    url = "https://en.wiktionary.org/wiki/Module:languages/data3/"+letter
+    m = process_lang_page(url)
+    languages.update(m)
+
+print("{")
+for key in sorted(languages.keys()):
+    value = languages[key]
+    print(f'    "{key}": "{value}",')
 print("}")
 
-print(f"# {len(matches):,}")
+print(f"# {len(languages):,}")
+
 ```

@@ -1,6 +1,9 @@
 ```python
 """
-Requires Requests and Beautiful Soup
+Parse the english languages HTML files.
+Used to generate "scripts/langs/en/langs.py".
+
+It will output a Python dict you will have to copy/paste.
 """
 import re
 import requests

@@ -3,14 +3,12 @@ import re
 import requests
 from bs4 import BeautifulSoup
 
-
-
-
 def get_soup(url):
     req = requests.get(url)
     page = req.content
     soup = BeautifulSoup(page, features="html.parser")
     return soup
+
 
 url = "https://en.wiktionary.org/wiki/Template:place"
 soup = get_soup(url)

@@ -1,3 +1,4 @@
+```Python
 import re
 import requests
 from bs4 import BeautifulSoup
@@ -58,3 +59,4 @@ for tr in trs:
 print(f'}}')
 
 print(f"# {count:,}") 
+```

@@ -1,3 +1,9 @@
+---
+
+⚠️ Since 2020-12-18, a **StarDict** `dict-$LOCALE.zip` file is available on the release page.
+
+---
+
 ## Setup
 
 ```shell

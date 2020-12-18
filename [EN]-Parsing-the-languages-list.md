@@ -1,7 +1,7 @@
 ```python
 """
 Parse the english languages HTML files.
-Used to generate "scripts/langs/en/langs.py".
+Used to generate "wikidict/langs/en/langs.py".
 
 It will output a Python dict you will have to copy/paste.
 """

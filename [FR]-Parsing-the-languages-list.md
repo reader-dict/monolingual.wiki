@@ -1,7 +1,7 @@
 ```python
 """
 Parse the french languages HTML file.
-Used to generate "scripts/langs/fr/langs.py".
+Used to generate "wikidict/langs/fr/langs.py".
 
 Save the HTML file into "file.html" and run that script.
 It will output a Python dict you will have to copy/paste.

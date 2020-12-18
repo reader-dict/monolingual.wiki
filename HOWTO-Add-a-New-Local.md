@@ -14,7 +14,7 @@
 5. When you think you are ready, fetch and convert all words:
    ```shell
    # Run the command that will fetch the data and convert it into dicthtml-$LOCALE.zip
-   python -m scripts --locale $LOCALE
+   python -m wikidict $LOCALE
    ```
 
 That's it! Thanks a lot for your contribution :heart:
@@ -36,7 +36,7 @@ You first need to find the right `head_sections`and `section_level`.
 Then: 
 
 ```shell
-DEBUG=1 python -m scripts --fetch-only --locale "$LOCALE"
+python -m wikidict $LOCALE --find-templates
 ```
 
 The file `sections.txt` is created.
@@ -46,7 +46,7 @@ The file `sections.txt` is created.
 When sections are set, you can now find templates:
 
 ```shell
-DEBUG=1 python -m scripts --fetch-only --locale "$LOCALE"
+python -m wikidict $LOCALE --find-templates
 ```
 
 The file `templates.txt` is created.
@@ -59,7 +59,7 @@ When you find a new section or template, add a test (you can have a look at exis
 You can also get the definition quickly for a word and see the formatting:
 
 ```shell
-python -m scripts --locale "$LOCALE" --raw --get-word="word"
+python -m wikidict $LOCALE --get-word "word" [--raw]
 ```
 
 ## Finalizing

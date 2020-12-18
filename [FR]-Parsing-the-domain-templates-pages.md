@@ -1,7 +1,7 @@
 ```python
 """
 Parse the french languages HTML file.
-Used to generate "scripts/langs/fr/lang/domain_templates.py".
+Used to generate "wikidict/langs/fr/lang/domain_templates.py".
 
 It will output a Python dict you will have to copy/paste.
 """

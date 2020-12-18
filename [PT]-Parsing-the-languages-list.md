@@ -1,7 +1,7 @@
 ```python
 """
 Parse the portuguese languages HTML files.
-Used to generate "scripts/langs/pt/langs.py".
+Used to generate "wikidict/langs/pt/langs.py".
 
 Save the HTML files into "a-l.html" and "m-z.html" and run that script.
 It will output a Python dict you will have to copy/paste.

@@ -1,6 +1,6 @@
 ---
 
-⚠️ Since 2020-12-18, a **StarDict** `dict-$LOCALE.zip` file is available on the release page.
+⚠️ As of 2020-12-18, a **StarDict** `dict-$LOCALE.zip` file is available on the release page.
 
 ---
 

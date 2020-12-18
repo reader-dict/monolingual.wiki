@@ -1,7 +1,7 @@
 ```python
 """
 Parse the catalan languages HTML file.
-Used to generate "scripts/langs/ca/langs.py".
+Used to generate "wikidict/langs/ca/langs.py".
 
 Save the XML file into "ca.xml", the HTML file into "file.html" and run that script.
 It will output a Python dict you will have to copy/paste.

@@ -10,13 +10,6 @@ def get_soup(url):
     soup = BeautifulSoup(page, features="html.parser")
     return soup
 
-def get_text(url):
-    soup = get_soup(url)
-    div = soup.find("span", "form-of-definition")
-    res = div.text.replace(" term", "")
-    res = res.replace(" [Term?]", "")
-    return res
-
 ROOT = "https://pt.wiktionary.org"
 url = ROOT + "/wiki/Predefinição:gramática"
 soup = get_soup(url)
@@ -31,7 +24,7 @@ for div in divs:
         sarray = li.text.split("→")
         abbr = sarray[0].strip().strip("{").strip("}").split("|")[1]
         ext = sarray[1].strip()
-        print(f'    "{abbr}": "{ext}"')
+        print(f'    "{abbr}": "{ext}",')
         count += 1
 print("}")      
 

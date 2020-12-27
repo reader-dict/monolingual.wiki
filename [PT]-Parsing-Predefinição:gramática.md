@@ -10,24 +10,46 @@ def get_soup(url):
     soup = BeautifulSoup(page, features="html.parser")
     return soup
 
+def get_text(url):
+    soup = get_soup(url)
+    div = soup.find("span", "form-of-definition")
+    res = div.text.replace(" term", "")
+    res = res.replace(" [Term?]", "")
+    return res
+
 ROOT = "https://pt.wiktionary.org"
-url = ROOT + "/wiki/Predefinição:gramática"
+url = "https://pt.wiktionary.org/w/index.php?title=Predefini%C3%A7%C3%A3o:gram%C3%A1tica/core&action=edit"
 soup = get_soup(url)
-maindiv = soup.find("div", "mw-parser-output")
-divs = maindiv.findAll("div", attrs={'class': None})
+textarea = soup.find("textarea",)
 
+current_abbr = []
 count = 0
-print("{")
-for div in divs:
-    lis = div.findAll("li")
-    for li in lis:
-        sarray = li.text.split("→")
-        abbr = sarray[0].strip().strip("{").strip("}").split("|")[1]
-        ext = sarray[1].strip()
-        print(f'    "{abbr}": "{ext}",')
-        count += 1
-print("}")      
 
+text = textarea.text
+text = text.replace("{{#ifeq:{{int:Log}}|{{:MediaWiki:Log}}|género|gênero}}s", "géneros")
+text = text.replace("{{gramática/core/faltagenero|{{{2|}}}}}", "gênero em falta")
+text = re.sub("(<!--.*?-->)", "", text, flags=re.DOTALL)
+
+print("gramatica_short = {")
+
+for p in text.split("|"):
+    p = p.strip()
+    if p and "<!--" not in p and ("{" not in p) and ("}" not in p):
+        if "=" in p:
+            sArray = p.split("=")
+            name = sArray[1].strip("'")
+            print(f'    "{sArray[0]}": "{name}",')
+            count += 1
+            for abbr in current_abbr:
+                print(f'    "{abbr}": "{name}",')
+                count += 1
+            current_abbr.clear()
+        else:
+            current_abbr.append(p)
+            
+
+
+print("}") 
 
 print(f"# {count:,}") 
 ```

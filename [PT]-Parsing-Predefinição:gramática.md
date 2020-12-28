@@ -10,14 +10,6 @@ def get_soup(url):
     soup = BeautifulSoup(page, features="html.parser")
     return soup
 
-def get_text(url):
-    soup = get_soup(url)
-    div = soup.find("span", "form-of-definition")
-    res = div.text.replace(" term", "")
-    res = res.replace(" [Term?]", "")
-    return res
-
-ROOT = "https://pt.wiktionary.org"
 url = "https://pt.wiktionary.org/w/index.php?title=Predefini%C3%A7%C3%A3o:gram%C3%A1tica/core&action=edit"
 soup = get_soup(url)
 textarea = soup.find("textarea",)
@@ -26,7 +18,7 @@ current_abbr = []
 count = 0
 
 text = textarea.text
-text = text.replace("{{#ifeq:{{int:Log}}|{{:MediaWiki:Log}}|género|gênero}}s", "géneros")
+text = text.replace("{{#ifeq:{{int:Log}}|{{:MediaWiki:Log}}|género|gênero}}", "género")
 text = text.replace("{{gramática/core/faltagenero|{{{2|}}}}}", "gênero em falta")
 text = re.sub("(<!--.*?-->)", "", text, flags=re.DOTALL)
 

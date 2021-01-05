@@ -3,13 +3,16 @@
 Parse the french languages HTML file.
 Used to generate "wikidict/langs/fr/langs.py".
 
-Save the HTML file into "file.html" and run that script.
 It will output a Python dict you will have to copy/paste.
 """
 import re
 
-with open("file.html") as fh:
-    content = fh.read()
+import requests
+
+url = "https://fr.wiktionary.org/wiki/Wiktionnaire:Liste_des_langues"
+with requests.get(url) as req:
+    req.raise_for_status()
+    content = req.text
 
 pattern = r'<td><span [^>]+>([^<]+)</span></td>\s+<td [^>]+><a [^>]+>([^<]+)</a></td>'
 matches = re.findall(pattern, content)

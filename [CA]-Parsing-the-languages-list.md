@@ -3,14 +3,20 @@
 Parse the catalan languages HTML file.
 Used to generate "wikidict/langs/ca/langs.py".
 
-Save the XML file into "ca.xml", the HTML file into "file.html" and run that script.
 It will output a Python dict you will have to copy/paste.
 """
 import re
+from io import StringIO
 import xml.etree.ElementTree as ET
 
-tree = ET.parse("ca.xml")
-root = tree.getroot()
+import requests
+
+url = "https://raw.githubusercontent.com/unicode-org/cldr/master/common/main/ca.xml"
+with requests.get(url) as req:
+    req.raise_for_status()
+    buf = StringIO(initial_value=req.text)
+    tree = ET.parse(buf)
+    root = tree.getroot()
 
 languages = {}
 for l in root.iter("language"):
@@ -18,8 +24,10 @@ for l in root.iter("language"):
     name = l.text
     languages[iso] = name
 
-with open("file.html") as fh:
-    lines = fh.read()
+url = "https://ca.wiktionary.org/wiki/M%C3%B2dul:llengua/taula"
+with requests.get(url) as req:
+    req.raise_for_status()
+    lines = req.text
 
 # Strips the newline character
 pattern = re.compile(r'.*"s2">"([^"]+)"')

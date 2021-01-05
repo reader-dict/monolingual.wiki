@@ -1,5 +1,12 @@
-```Python
+```python
+"""
+Parse the portuguese languages HTML files.
+Used to generate "wikidict/langs/pt/gramatica.py".
+
+It will output a Python dict you will have to copy/paste.
+"""
 import re
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -38,10 +45,7 @@ for p in text.split("|"):
             current_abbr.clear()
         else:
             current_abbr.append(p)
-            
-
 
 print("}") 
-
 print(f"# {count:,}") 
 ```

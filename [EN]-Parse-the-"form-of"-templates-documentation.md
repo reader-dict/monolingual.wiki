@@ -1,5 +1,12 @@
-```Python
+```python
+"""
+Parse the english "form of" templates documentation HTML file.
+Used to generate "wikidict/langs/en/form_of.py".
+
+It will output a Python dict you will have to copy/paste.
+"""
 import re
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -40,8 +47,6 @@ for tr in trs:
         text = get_text(url_template)
         print(f'    "{tds["template"]}": {{')
         print(f'        "text": "{text}",')
-        # print(f'        "inflection": {True if tds["inflection"] == "yes" else False},')
-        # print(f'        "cap": {True if tds["cap"] == "yes" else False},')
         print(f'        "dot": {True if tds["dot"] == "yes" else False},')
         print(f'    }},')
         count += 1
@@ -50,8 +55,6 @@ for tr in trs:
             if alias:
                 print(f'    "{alias.strip()}": {{')
                 print(f'        "text": "{text}",')
-                # print(f'        "inflection": {True if tds["inflection"] == "yes" else False},')
-                # print(f'        "cap": {True if tds["cap"] == "yes" else False},')
                 print(f'        "dot": {True if tds["dot"] == "yes" else False},')
                 print(f'    }},')
                 count += 1

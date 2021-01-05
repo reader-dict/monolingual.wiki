@@ -14,8 +14,11 @@ from bs4 import BeautifulSoup
 
 
 ROOT = "https://fr.wiktionary.org"
-START_URL = "https://fr.wiktionary.org/wiki/Cat%C3%A9gorie:Mod%C3%A8les_de_domaine_d%E2%80%99utilisation"
+START_URL = (
+    "https://fr.wiktionary.org/wiki/Cat%C3%A9gorie:Mod%C3%A8les_de_th%C3%A9matique"
+)
 NEXTPAGE_TEXT = "page suivante"
+
 
 def get_soup(url):
     req = requests.get(url)
@@ -23,29 +26,30 @@ def get_soup(url):
     soup = BeautifulSoup(page, features="html.parser")
     return soup
 
+
 def process_category_page(url, results):
     soup = get_soup(url)
 
     nextpage = ""
-    nextpage_div = soup.find(id='mw-pages')
+    nextpage_div = soup.find(id="mw-pages")
     last_link = nextpage_div.find_all("a")[-1]
     if NEXTPAGE_TEXT == last_link.text:
-        nextpage = ROOT + last_link.get('href')
+        nextpage = ROOT + last_link.get("href")
 
-    content_div = soup.find("div", "mw-content-ltr")
+    content_div = soup.find("div", "mw-category-generated")
     lis = content_div.find_all("li")
     i = 1
     total = len(lis)
     for li in lis:
-        template_url = ROOT + li.find("a").get('href')
+        template_url = ROOT + li.find("a").get("href")
         template_name = li.text.split(":")[1]
         template_soup = get_soup(template_url)
-        parser_output = template_soup.find("span", {'class':['term', 'emploi', "texte"]})
+        parser_output = template_soup.find("span", {"class": ["term", "texte"]})
         rendering = parser_output.text
         if template_name and rendering:
             results[template_name] = rendering.strip("()")
-        print(f"{i}/{total}", end='\r')
-        i = i + 1
+        print(f"{i}/{total}", end="\r")
+        i += 1
     print("")
     return nextpage
 

@@ -61,7 +61,7 @@ while next_page_url:
     next_page_url = process_category_page(next_page_url, results)
 
 print("{")
-for t, r in results.items():
+for t, r in sorted(results.items()):
     print(f'    "{t}": "{r}",')
 print("}")
 

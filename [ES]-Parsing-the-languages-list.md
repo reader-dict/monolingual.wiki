@@ -1,1 +1,0 @@
-https://github.com/BoboTiG/ebook-reader-dict/blob/master/scripts/es-langs.py

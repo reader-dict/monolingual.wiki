@@ -1,4 +1,4 @@
-To use a custom font for workd definitions, you will need to use a custom firwmare.
+To use a custom font for word definitions, you need to use a custom firmware.
 
 # Pre-requisite
 

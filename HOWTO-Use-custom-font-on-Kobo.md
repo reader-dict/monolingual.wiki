@@ -32,4 +32,4 @@ In the kobopatch, find the "Dictionary text font-family/font-size/line-height" s
 ```
 (comment all previous lines)
 
-Save, patch and you are good to go.
+Save, patch, and you are good to go.

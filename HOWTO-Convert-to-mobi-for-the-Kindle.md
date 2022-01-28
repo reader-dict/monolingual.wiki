@@ -15,14 +15,14 @@ cd penelope
 The conversion (for the FR dictionary) is as easy as:
 ```shell
 export LOCALE=fr
-wget "https://github.com/BoboTiG/ebook-reader-dict/releases/download/${LOCALE}/dicthtml-${LOCALE}.zip"
-python -m penelope -i "dicthtml-${LOCALE}.zip" -j kobo \
-    -o "${LOCALE}.mobi" -p mobi \
+wget "https://github.com/BoboTiG/ebook-reader-dict/releases/download/${LOCALE}/dicthtml-${LOCALE}-${LOCALE}.zip"
+python -m penelope -i "dicthtml-${LOCALE}-${LOCALE}.zip" -j kobo \
+    -o "${LOCALE}-${LOCALE}.mobi" -p mobi \
     -f "${LOCALE}" -t "${LOCALE}" \
     --website https://github.com/BoboTiG/ebook-reader-dict \
     --license MIT \
     --email "" \
-    --description "Dictionary ${LOCALE}" \
+    --description "Dictionary ${LOCALE}-${LOCALE}" \
     --kindlegen-path ./kindlegen
 ```
 And find the `fr.mobi` file you can use for your Kindle. Just change the `LOCALE` to generate another language.

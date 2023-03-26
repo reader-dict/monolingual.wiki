@@ -3,7 +3,8 @@
 1. Copy an existing lang file from the `lang` folder. Remove all data from the old lang.
 2. Copy an existing test file from the `tests` folder. Remove all data from the old lang.
 3. Update `lang/__init__.py` accordingly.
-4. Test it:
+4. Add the locale code in `scripts/all-namespaces.py` and `run python -m scripts`
+5. Test it:
    ```shell
    # Install dependencies
    python -m pip install -r requirements-tests.txt
@@ -11,7 +12,7 @@
    # Run tests
    python -m pytest tests/tests_$LOCALE.py
    ```
-5. When you think you are ready, fetch and convert all words:
+6. When you think you are ready, fetch and convert all words:
    ```shell
    # Run the command that will fetch the data and convert it into dicthtml-$LOCALE.zip
    python -m wikidict $LOCALE

@@ -6,10 +6,6 @@
 4. Add the locale code in `scripts/all-namespaces.py` and `run python -m scripts`
 5. Test it:
    ```shell
-   # Install dependencies
-   python -m pip install -r requirements-tests.txt
-
-   # Run tests
    python -m pytest tests/tests_$LOCALE.py
    ```
 6. When you think you are ready, fetch and convert all words:

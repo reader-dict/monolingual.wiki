@@ -5,7 +5,6 @@ Download the [kindlegen](https://github.com/BoboTiG/ebook-reader-dict/tree/kindl
 ## Setup
 
 ```shell
-python -m pip install marisa_trie
 git clone https://github.com/pettarin/penelope.git
 cd penelope
 ```

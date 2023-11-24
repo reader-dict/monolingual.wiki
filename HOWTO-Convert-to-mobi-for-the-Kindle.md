@@ -5,17 +5,17 @@ Download the [kindlegen](https://github.com/BoboTiG/ebook-reader-dict/tree/kindl
 ## Setup
 
 ```shell
-git clone https://github.com/pettarin/penelope.git
-cd penelope
+$ git clone https://github.com/pettarin/penelope.git
+$ cd penelope
 ```
 
 ## Conversion
 
 The conversion (for the FR dictionary) is as follow:
 ```shell
-export LOCALE=fr
-wget "https://github.com/BoboTiG/ebook-reader-dict/releases/download/${LOCALE}/dicthtml-${LOCALE}-${LOCALE}.zip"
-python -m penelope -i "dicthtml-${LOCALE}-${LOCALE}.zip" -j kobo \
+$ export LOCALE=fr
+$ wget "https://github.com/BoboTiG/ebook-reader-dict/releases/download/${LOCALE}/dicthtml-${LOCALE}-${LOCALE}.zip"
+$ python -m penelope -i "dicthtml-${LOCALE}-${LOCALE}.zip" -j kobo \
     -o "${LOCALE}-${LOCALE}.mobi" -p mobi \
     -f "${LOCALE}" -t "${LOCALE}" \
     --website https://github.com/BoboTiG/ebook-reader-dict \

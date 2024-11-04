@@ -5,7 +5,7 @@ To use a custom font for word definitions, you need to use a custom firmware.
 - Connect the Kobo to the computer.
 - In my case, I defined those envars to point to the folder where the device is mounted:
   ```shell
-  export KOBO_ROOT="/media/tiger-222/KOBOeReader"
+  export KOBO_ROOT="/media/$USER/KOBOeReader"
   export KOBO_DIR="${KOBO_ROOT}/.kobo"
   ```
 
